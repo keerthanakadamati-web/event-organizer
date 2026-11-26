@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Complete product, technical, implementation, testing and deployment blueprint for an Event Management and Commercial Marketplace platform.">
+<title>Event Management Platform — Complete Development Blueprint</title>
+<style>
+:root{--ink:#172033;--muted:#657087;--navy:#111b2e;--gold:#c49a55;--gold2:#ead5ad;--paper:#fbfaf7;--line:#e7e3dc;--panel:#fff;--green:#18794e;--blue:#315f9b;--code:#111827}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:#315f9b;text-decoration:none}a:hover{text-decoration:underline}
+.hero{background:radial-gradient(circle at 80% 10%,#3b3a43 0,#1b263a 32%,#101827 75%);color:#fff;padding:76px max(24px,calc((100% - 1160px)/2)) 64px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:420px;height:420px;border:1px solid #c49a5560;border-radius:50%;right:8%;top:-170px;box-shadow:0 0 0 35px #c49a5510,0 0 0 75px #c49a5508}
+.eyebrow{color:#e6c995;text-transform:uppercase;letter-spacing:.18em;font-size:12px;font-weight:700}
+h1{font-size:clamp(36px,6vw,66px);line-height:1.04;max-width:900px;margin:18px 0}
+.hero p{color:#d9dfeb;max-width:780px;font-size:18px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}.pill{border:1px solid #ffffff38;border-radius:999px;padding:7px 13px;color:#f5ead7;font-size:12px}
+.layout{max-width:1160px;margin:0 auto;padding:32px 22px 80px;display:grid;grid-template-columns:260px minmax(0,1fr);gap:34px}
+nav{position:sticky;top:18px;align-self:start;max-height:calc(100vh - 36px);overflow:auto;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
+nav strong{display:block;margin-bottom:10px;color:var(--navy)}nav a{display:block;color:#526078;padding:5px 0;font-size:13px}
+main{min-width:0}.intro,.callout,.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;margin:0 0 18px}
+.callout{border-left:4px solid var(--gold);background:#fffdf8}.callout strong{color:#7d5a24}
+h2{font-size:27px;line-height:1.2;margin:44px 0 14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+h3{font-size:19px;margin:25px 0 8px;color:#202b40}h4{font-size:15px;margin:18px 0 6px}
+p{margin:8px 0 13px}ul,ol{padding-left:23px}li{margin:5px 0}
+table{border-collapse:collapse;width:100%;font-size:13px;margin:14px 0 22px;background:#fff}
+th,td{border:1px solid var(--line);padding:10px 11px;text-align:left;vertical-align:top}th{background:#f1eee8;color:#30394a}
+code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;background:#f0eee9;padding:2px 5px;border-radius:4px;font-size:.9em}
+pre{background:var(--code);color:#e5e7eb;padding:17px;border-radius:10px;overflow:auto;font-size:12px;line-height:1.55}
+pre code{background:none;color:inherit;padding:0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.mini{background:#fff;border:1px solid var(--line);border-radius:12px;padding:17px}
+.tag{display:inline-block;background:#f3eadb;color:#75521f;padding:3px 8px;border-radius:999px;font-size:11px;font-weight:700;margin-bottom:7px}
+.muted{color:var(--muted)}.small{font-size:12px}.checklist li{list-style:"☐  ";padding-left:5px}
+.phase{border:1px solid var(--line);border-radius:12px;background:#fff;margin:14px 0;overflow:hidden}
+.phase h3{background:#f2eee7;padding:13px 17px;margin:0}.phase .body{padding:16px 18px}
+footer{background:var(--navy);color:#dbe2ed;padding:28px max(24px,calc((100% - 1160px)/2));font-size:13px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}nav{position:relative;top:auto;max-height:none}.grid{grid-template-columns:1fr}.hero{padding-top:54px}}
+@media print{body{background:#fff;font-size:11pt}.hero{padding:35px;background:#172033!important;print-color-adjust:exact}.layout{display:block;padding:15px}nav{display:none}h2{break-after:avoid}.phase,.card,.callout{break-inside:avoid}a{color:inherit}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="eyebrow">Product strategy · UX · Engineering · Delivery</div>
+  <h1>Event Management &<br>Commercial Marketplace</h1>
+  <p>A complete implementation blueprint for a premium, 3D-enhanced event business platform serving weddings, receptions, birthdays, half-saree functions, engagements, corporate events and other celebrations.</p>
+  <div class="hero-meta">
+    <span class="pill">Web application</span><span class="pill">Integrated marketplace</span><span class="pill">Multi-role platform</span><span class="pill">3D asset-ready</span><span class="pill">India-first payments</span>
+  </div>
+</header>
+<div class="layout">
+<nav aria-label="Table of contents">
+<strong>Document contents</strong>
+<a href="#vision">1. Product vision</a><a href="#decisions">2. Confirmed business decisions</a><a href="#users">3. User roles</a><a href="#experience">4. Website experience</a><a href="#modules">5. Functional modules</a><a href="#workflows">6. Business workflows</a><a href="#finance">7. Financial rules</a><a href="#three">8. 3D assets and experience</a><a href="#architecture">9. Technical architecture</a><a href="#data">10. Data model</a><a href="#api">11. API design</a><a href="#security">12. Security and permissions</a><a href="#phases">13. Phase-wise development</a><a href="#testing">14. Testing strategy</a><a href="#deployment">15. Deployment plan</a><a href="#acceptance">16. Acceptance criteria</a><a href="#ide">17. Instructions for AI IDE</a><a href="#questions">18. Decisions to confirm</a>
+</nav>
+<main>
+<section class="intro">
+  <span class="tag">How to use this document</span>
+  <p>This blueprint is intended to be supplied to an AI coding IDE as the project's source-of-truth specification. Build in phases. Do not attempt to generate the entire application in one step. The IDE should inspect the existing repository first, preserve working code, implement one phase at a time, run tests and builds, and report changed files and remaining work after each phase.</p>
+  <p><strong>Working product name:</strong> Event Management Platform (replace with the organizer's approved brand name before launch).</p>
+</section>
+
+<section id="vision">
+<h2>1. Product vision and objectives</h2>
+<p>Create a professional event management business platform with a public marketing website, a bookable commercial marketplace, an organizer control centre, a vendor workspace and a customer booking portal. All interfaces must share one secure backend and a consistent source of truth.</p>
+<div class="grid">
+<div class="mini"><span class="tag">Customer experience</span><h3>Discover and book</h3><p>Explore event services, browse packages and vendors, submit requirements, receive quotations, approve them, pay the organizer and follow event progress.</p></div>
+<div class="mini"><span class="tag">Organizer operations</span><h3>Run the business</h3><p>Manage enquiries, events, teams, vendors, inventory, marketplace catalogue, quotations, collections, expenses, settlements and profitability.</p></div>
+<div class="mini"><span class="tag">Vendor network</span><h3>Coordinate suppliers</h3><p>Onboard independent vendors, review their listings, assign work, confirm availability, track delivery and record amounts payable.</p></div>
+<div class="mini"><span class="tag">Differentiation</span><h3>Visualize the event</h3><p>Use optimized 3D objects, interactive venue previews and decoration concepts to make services easier to understand and sell.</p></div>
+</div>
+<h3>Primary business outcomes</h3>
+<ul><li>Convert website visitors into qualified enquiries and confirmed bookings.</li><li>Increase order value by allowing customers to add marketplace services to an event.</li><li>Give the organizer one view of event revenue, costs, cash collection and vendor liabilities.</li><li>Reduce manual duplication through event-linked marketplace orders and quotations.</li><li>Build a reusable asset and vendor catalogue that can support business growth.</li></ul>
+</section>
+
+<section id="decisions">
+<h2>2. Confirmed business decisions and assumptions</h2>
+<table><tr><th>Topic</th><th>Decision</th><th>Implementation consequence</th></tr>
+<tr><td>Marketplace ownership</td><td>Both organizer and independent vendors can list products/services.</td><td>Catalogue items must record owner type and owner/vendor ID. Organizer listings and vendor listings share a common catalogue structure.</td></tr>
+<tr><td>Customer payment collection</td><td>Customer pays the organizer.</td><td>Organizer is the merchant of record for the proposed initial workflow. Vendor payable amounts are tracked separately and settled by organizer.</td></tr>
+<tr><td>Visual direction</td><td>Assumed luxury-modern hybrid.</td><td>Use refined typography, warm neutral surfaces, champagne/gold accents, strong photography and selective dark cinematic sections.</td></tr>
+<tr><td>Animation level</td><td>Assumed balanced.</td><td>Animations should be noticeable but never block navigation, forms, checkout or accessibility.</td></tr>
+<tr><td>3D coverage</td><td>Assumed throughout where useful.</td><td>Use 3D in hero, category discovery, service detail and venue/decoration previews; keep admin data screens lightweight.</td></tr>
+</table>
+<div class="callout"><strong>Payment and legal note:</strong> The organizer-controlled collection model needs appropriate business, tax, invoicing, refund and vendor-contract review. Integrate a compliant payment provider and verify its current marketplace/sub-merchant rules before accepting live payments. Do not store card details.</div>
+</section>
+
+<section id="users">
+<h2>3. User roles and access areas</h2>
+<table><tr><th>Role</th><th>Access</th><th>Key permissions</th></tr>
+<tr><td>Public visitor</td><td>Marketing site and public marketplace</td><td>Browse categories, view approved listings, submit enquiry, request callback.</td></tr>
+<tr><td>Customer</td><td>Customer portal</td><td>View own events, quotations, invoices, payments, orders, files and updates; approve or request revision.</td></tr>
+<tr><td>Organizer / business owner</td><td>Full admin</td><td>Manage settings, staff, customers, events, catalogue, vendors, pricing, finances, reports and permissions.</td></tr>
+<tr><td>Event manager</td><td>Operations dashboard</td><td>Manage assigned events, timelines, tasks, vendors and customer communications.</td></tr>
+<tr><td>Finance staff</td><td>Finance area</td><td>Record receipts, expenses, refunds and vendor settlements; view financial reports as permitted.</td></tr>
+<tr><td>Catalogue manager</td><td>Marketplace administration</td><td>Create and edit organizer listings, review vendor listings, categories, pricing and availability.</td></tr>
+<tr><td>Vendor</td><td>Vendor portal</td><td>Manage own profile/listings, submit availability, respond to assignments, update work status and view settlement statements.</td></tr>
+<tr><td>Platform administrator</td><td>System administration</td><td>Manage technical configuration, user access, audit records and platform-wide controls. This is separate from the event business owner.</td></tr>
+</table>
+<p>Apply role-based access control (RBAC) on the server for every protected action. Hiding a button in the UI is not authorization.</p>
+</section>
+
+<section id="experience">
+<h2>4. Website and application experience</h2>
+<h3>4.1 Public marketing website</h3>
+<ul><li><strong>Home:</strong> hero, value proposition, event categories, featured work, services, testimonials, process, enquiry CTA and footer.</li><li><strong>About:</strong> business story, team, service locations, experience and trust information.</li><li><strong>Events:</strong> wedding, reception, engagement, birthday, half-saree, haldi/mehendi/sangeet, anniversary, corporate and cultural events.</li><li><strong>Services:</strong> decoration, stage and mandap, catering, photography, videography, venue, entertainment, lighting/sound, makeup, transport, invitations and rentals.</li><li><strong>Gallery:</strong> completed events, categorized photos/videos, captions and permission-controlled media.</li><li><strong>Packages:</strong> configurable packages with inclusions, exclusions, guest-count ranges and optional add-ons.</li><li><strong>Marketplace:</strong> search, category filters, vendor/organizer listings, service details and booking enquiry/cart.</li><li><strong>Contact:</strong> enquiry form, phone/email/WhatsApp links, service area and business hours.</li></ul>
+<h3>4.2 Customer portal</h3>
+<ul><li>Overview of upcoming event(s), booking status and next actions.</li><li>Event details: event type, date/time, venue, guest count, contacts and schedule.</li><li>Quotation versions, inclusions, exclusions, tax/discount lines and approval history.</li><li>Event shopping list: selected marketplace items and service orders linked to the event.</li><li>Payment history, receipts, balance due and downloadable invoices.</li><li>Tasks or information requested from customer, such as guest count, menu selection or design approval.</li><li>Messages, notifications, files, design proofs and event updates.</li></ul>
+<h3>4.3 Organizer dashboard</h3>
+<ul><li>Dashboard KPIs: new leads, confirmed events, upcoming events, collections, receivables, expenses and estimated profit.</li><li>Lead and customer CRM with enquiry source, notes, follow-up date and status.</li><li>Event workspace with overview, schedule, checklist, budget, team, vendors, orders and files.</li><li>Marketplace catalogue and vendor approval queue.</li><li>Quotation builder, invoice/receipt generation and payment recording.</li><li>Inventory, rental dispatch/return, staff assignments and operational reports.</li><li>Settings for business profile, tax configuration, payment provider, notification templates and role permissions.</li></ul>
+<h3>4.4 Vendor portal</h3>
+<ul><li>Vendor registration and profile submission; organizer approval required before public listing.</li><li>Business details, service categories, service area, portfolio, price model and policies.</li><li>Listing management with draft, pending review, approved, rejected, paused and archived states.</li><li>Availability calendar and blackout dates.</li><li>Assigned order/booking details, event location, service date, scope and organizer contact.</li><li>Work status updates: received, accepted, scheduled, in progress, delivered, completed or issue raised.</li><li>Settlement ledger showing agreed amount, deductions/adjustments, amount paid and remaining payable. Vendor does not collect customer payment in the initial model.</li></ul>
+</section>
+
+<section id="modules">
+<h2>5. Functional modules and detailed requirements</h2>
+<h3>5.1 Enquiry and CRM</h3>
+<ul><li>Capture name, phone, email (optional), preferred contact method, event type, preferred date, location, approximate guests, budget range and message.</li><li>Generate a unique enquiry number and timestamp; capture source page/campaign when available.</li><li>Prevent accidental duplicate leads using normalized phone/email matching; allow staff to merge duplicates with an audit trail.</li><li>Lead stages: New → Contacted → Requirements Collected → Quotation in Progress → Quoted → Negotiation → Won/Converted or Lost.</li><li>Support follow-up reminders, internal notes, assignment to staff and lost-reason reporting.</li></ul>
+<h3>5.2 Event project management</h3>
+<ul><li>Create an event only after an authorized conversion or manual organizer action; an enquiry is not automatically a confirmed booking.</li><li>Support multiple functions under one customer or celebration (e.g. engagement, mehendi, wedding and reception) while preserving separate dates, venues, budgets and schedules.</li><li>Event fields: event code, customer, event type, title, start/end date-time, venue, address, guest estimate, status, assigned manager, notes and budget.</li><li>Statuses: Draft, Tentative, Quoted, Awaiting Advance, Confirmed, Planning, In Progress, Completed, Cancelled and Archived.</li><li>Timeline with milestones, dependencies, due dates, owners, completion evidence and overdue indicators.</li></ul>
+<h3>5.3 Marketplace catalogue</h3>
+<ul><li>Categories and subcategories; searchable title, description, tags and location/service area.</li><li>Listing type: physical product, rental product, fixed service, per-person service, package or custom quote.</li><li>Fields: owner type, owner/vendor ID, SKU/listing code, title, description, category, images, optional 3D model, price, pricing unit, minimum quantity, taxes, lead time, service radius, availability rules, cancellation terms and status.</li><li>Price models: fixed, per hour, per day, per person, per unit, package price or quote required.</li><li>Filters: category, location, price range, availability, rating (only after verified review capability exists), service type and vendor.</li><li>Organizer reviews vendor-submitted listings before they become public.</li><li>Store listing revisions and the price/scope snapshot used at the time an order is placed.</li></ul>
+<h3>5.4 Booking/cart and event linking</h3>
+<ul><li>Allow a public visitor to request a marketplace booking without an event; organizer can convert it into a lead/event.</li><li>Allow a logged-in customer with an event to add eligible listings to that event.</li><li>Cart line records must capture listing, selected options, quantity, date/time, event ID if applicable, price snapshot, tax and notes.</li><li>Check service availability and rental inventory before confirming; a request or cart is not a confirmed reservation.</li><li>Organizer reviews the request, confirms vendor capacity and issues an order/quotation.</li><li>Support partial approval: some line items may be accepted, substituted or rejected with reasons.</li><li>Every event-linked order must retain event ID and be visible in the event's budget and operational checklist.</li></ul>
+<h3>5.5 Quotation and proposal engine</h3>
+<ul><li>Build quotation from packages, marketplace items, custom labour/services, travel, venue, taxes, discounts and optional items.</li><li>Support multiple versions; never overwrite an already shared version. Mark prior versions superseded.</li><li>Show inclusions, exclusions, assumptions, validity date, payment schedule, cancellation terms and customer-specific notes.</li><li>Customer actions: approve, reject or request changes. Record actor, timestamp, version and comments.</li><li>Upon approval, create a booking agreement/order snapshot and payment schedule; event confirmation still follows the configured advance-payment rule.</li><li>Generate branded PDF quotation and invoice/receipt with unique sequential document numbers.</li></ul>
+<h3>5.6 Vendor and supplier management</h3>
+<ul><li>Vendor profile, contact persons, legal/business details as required, service area, categories, documents and verification status.</li><li>Vendor agreement and service-level terms, including cancellation, substitution, quality, timing, safety and payment terms.</li><li>Availability request and confirmation for each assigned event/order.</li><li>Assignment includes event date/time, location, scope, quantities, agreed cost, delivery milestones and organizer notes.</li><li>Record vendor invoice/expense and settlement separately from customer receipts.</li><li>Vendor performance notes and issue/dispute history are internal and access-controlled.</li></ul>
+<h3>5.7 Inventory and rentals</h3>
+<ul><li>Track item code, description, category, owned/leased status, total quantity, usable quantity, storage location, replacement value and maintenance status.</li><li>Rental booking reserves quantity for a date/time interval; prevent overlapping reservations beyond available stock.</li><li>Track dispatch, return, condition, missing/damaged quantity, late fees if contractually configured and maintenance downtime.</li><li>Do not treat a service listing as inventory unless it represents a countable asset.</li></ul>
+<h3>5.8 Staff and task management</h3>
+<ul><li>Staff profiles, role, contact, active status and skills.</li><li>Assign event manager, decorators, logistics, customer coordination and other roles.</li><li>Tasks include owner, due date, priority, status, checklist, comments and attachments.</li><li>Prevent unauthorized access to customer financial details for operational staff.</li></ul>
+<h3>5.9 Notifications and communication</h3>
+<ul><li>In-app notifications for status changes, approvals, payment events and task deadlines.</li><li>Email and WhatsApp/SMS integrations must use approved providers and customer consent where required.</li><li>Templates for enquiry received, quotation ready, quotation approved, payment receipt, event reminder, vendor assignment and event completion.</li><li>Use a queue/retry strategy for provider failures; store delivery status and avoid duplicate sends with idempotency keys.</li><li>Never expose private customer data in public links or message previews.</li></ul>
+<h3>5.10 Gallery, reviews and content</h3>
+<ul><li>Organizer can publish approved event galleries with customer consent and media rights confirmation.</li><li>Customer reviews should be linked to a completed/verified booking; moderate before publication.</li><li>Provide alt text, captions, image optimization and video poster images.</li><li>Do not publish vendor/customer contact information unless explicitly intended and approved.</li></ul>
+</section>
+
+<section id="workflows">
+<h2>6. End-to-end business workflows</h2>
+<h3>6.1 Enquiry-to-event conversion</h3>
+<pre><code>Visitor submits enquiry
+  → Validate and normalize contact details
+  → Create Lead (New)
+  → Notify assigned organizer staff
+  → Contact customer and collect requirements
+  → Create event draft / event series
+  → Prepare quotation version 1
+  → Send secure customer link
+  → Customer approves or requests changes
+  → Organizer confirms availability and contract terms
+  → Record advance payment
+  → Mark event Confirmed (only when confirmation rules are met)
+  → Start planning tasks and vendor assignments</code></pre>
+<h3>6.2 Event-to-marketplace workflow</h3>
+<pre><code>Open Event Workspace
+  → Browse marketplace from inside the event
+  → Filter by category, location, date and budget
+  → Select listing and configure options
+  → Add to event shopping list / draft order
+  → System checks listing status, availability and inventory
+  → Organizer reviews cost, vendor capacity and margin
+  → Confirm selected items and create order snapshot
+  → Update event budget and task plan
+  → Track fulfilment and vendor delivery
+  → Mark items delivered/completed
+  → Include approved charges in final event statement</code></pre>
+<h3>6.3 Public marketplace-only purchase/enquiry</h3>
+<pre><code>Visitor browses public marketplace
+  → Selects service/product
+  → Enters date, location, quantity and contact details
+  → System creates marketplace enquiry (not confirmed order)
+  → Organizer checks price, availability and vendor
+  → Organizer issues quote / order confirmation
+  → Customer accepts and pays organizer
+  → Order is scheduled and fulfilled
+  → Receipt and completion status are recorded</code></pre>
+<h3>6.4 Event completion</h3>
+<pre><code>Event manager completes checklist
+  → Vendor deliverables confirmed
+  → Rental stock returned and inspected
+  → Additional charges reviewed and approved
+  → Final invoice issued
+  → Balance payment recorded
+  → Vendor expenses and settlements reconciled
+  → Event profit report finalized
+  → Customer feedback requested
+  → Event marked Completed and archived</code></pre>
+<h3>6.5 Cancellation and refund</h3>
+<ul><li>Cancellation request records requester, reason, date and affected event/orders.</li><li>Apply the accepted quotation/contract policy; do not calculate a refund using a hard-coded universal percentage.</li><li>Organizer approves cancellation charges and refund amount.</li><li>Record refund as a separate financial transaction linked to original receipt/payment; never delete the original payment.</li><li>Release vendor availability and rental reservations only after cancellation is approved.</li><li>Maintain a complete audit trail and notify affected parties.</li></ul>
+</section>
+
+<section id="finance">
+<h2>7. Financial management and calculation rules</h2>
+<h3>7.1 Separate customer money from business costs</h3>
+<p>Use separate ledgers/records for customer receipts, refunds, event expenses, vendor payables and vendor settlements. A customer payment is not automatically profit. Vendor costs should not be silently deducted from customer receipts.</p>
+<table><tr><th>Metric</th><th>Suggested calculation</th></tr>
+<tr><td>Quotation total</td><td>Sum of approved line subtotals + applicable tax − discounts + permitted fees.</td></tr>
+<tr><td>Net customer collected</td><td>Successful receipts − completed refunds.</td></tr>
+<tr><td>Customer balance</td><td>Approved amount due − net customer collected, subject to credit notes/adjustments.</td></tr>
+<tr><td>Event direct cost</td><td>Approved vendor costs + event-specific staff/logistics/material expenses.</td></tr>
+<tr><td>Estimated event contribution</td><td>Recognized event revenue − direct event costs. Label estimates clearly until reconciled.</td></tr>
+<tr><td>Vendor payable</td><td>Approved vendor bill/assignment amount − recorded vendor settlements − approved adjustments.</td></tr>
+</table>
+<h3>7.2 Payment rules</h3>
+<ul><li>Support configurable advance amount/percentage and milestone-based instalments.</li><li>Use payment provider hosted checkout or tokenized flow. Do not store card number, CVV or bank credentials.</li><li>Verify payment webhooks server-side using provider signatures. Never trust only the browser success redirect.</li><li>Use idempotency for payment creation and webhook processing to avoid duplicate receipts.</li><li>Store provider reference, amount, currency, status, timestamps and reconciliation metadata.</li><li>Support cash/bank transfer/manual payment only with authorized staff entry and proof/reference fields.</li><li>Use INR as initial currency assumption; make currency configurable if future expansion is required.</li></ul>
+<h3>7.3 Example calculation</h3>
+<div class="card">
+<table><tr><th>Item</th><th>Illustrative amount</th></tr><tr><td>Approved customer quotation</td><td>₹5,00,000</td></tr><tr><td>Vendor/service costs</td><td>₹2,50,000</td></tr><tr><td>Other direct event expenses</td><td>₹50,000</td></tr><tr><td><strong>Estimated contribution before overhead/tax treatment</strong></td><td><strong>₹2,00,000</strong></td></tr></table>
+<p class="small muted">Illustrative only. Final accounting, GST treatment, revenue recognition and tax reports must be reviewed by the business's accountant.</p>
+</div>
+</section>
+
+<section id="three">
+<h2>8. 3D visual experience and downloaded asset integration</h2>
+<p>3D is a brand differentiator, but the website must remain fast, accessible and commercially usable. Use downloaded 3D assets as a managed library, not as scattered hard-coded files.</p>
+<h3>8.1 Suggested 3D placement</h3>
+<table><tr><th>Page/area</th><th>3D treatment</th><th>Business purpose</th></tr>
+<tr><td>Homepage hero</td><td>One optimized signature scene: stage/mandap, floating petals, subtle lighting or decorative object.</td><td>Immediate premium impression and enquiry CTA.</td></tr>
+<tr><td>Event categories</td><td>Small 3D thumbnails or looped motion objects for wedding, birthday, engagement and other events.</td><td>Make category discovery memorable.</td></tr>
+<tr><td>Marketplace listing</td><td>Interactive model viewer for eligible products, with rotate/zoom/reset controls.</td><td>Help customer inspect rental/decor objects.</td></tr>
+<tr><td>Venue preview</td><td>Optional venue scene with camera controls and design variants.</td><td>Support a premium visualization service.</td></tr>
+<tr><td>Package builder</td><td>Selected stage/decor elements displayed in a composed preview where feasible.</td><td>Help explain package differences.</td></tr>
+<tr><td>Admin dashboards</td><td>Minimal decorative motion only, preferably none on data-heavy screens.</td><td>Keep operations fast and readable.</td></tr>
+</table>
+<h3>8.2 Asset intake procedure</h3>
+<ol><li>Create an inventory of every downloaded asset. Record filename, format, file size, dimensions/poly count if known, license/source, intended page and preview image.</li><li>Group files into <code>public/assets/3d/hero</code>, <code>categories</code>, <code>marketplace</code>, <code>venues</code> and <code>decor</code> (or an equivalent asset storage/CDN structure).</li><li>Prefer <code>.glb</code> or <code>.gltf</code> for web delivery. Keep source Blender files separately and do not ship unnecessary source files to production.</li><li>Check each model for scale, orientation, pivot, textures, material compatibility, transparency and animation clips.</li><li>Optimize meshes, textures and draw calls. Use compressed textures/geometry where supported by the chosen pipeline; verify visual quality after compression.</li><li>Create poster/fallback images for every 3D asset. If WebGL is unavailable or the device is low-powered, show the poster or a static image.</li><li>Load heavy models only when needed using lazy loading and dynamic imports. Avoid loading all 3D assets on the initial homepage request.</li><li>Confirm commercial-use license and attribution requirements for every downloaded asset before launch.</li></ol>
+<h3>8.3 Recommended asset manifest</h3>
+<pre><code>// Example manifest. Replace paths with the user's actual downloaded files.
+export const eventAssets = {
+  hero: {
+    model: "/assets/3d/hero/signature-stage.glb",
+    poster: "/assets/3d/posters/signature-stage.webp",
+    alt: "Decorated event stage with floral arrangements"
+  },
+  categories: {
+    wedding: "/assets/3d/categories/wedding-mandap.glb",
+    birthday: "/assets/3d/categories/birthday-cake.glb",
+    engagement: "/assets/3d/categories/engagement-rings.glb"
+  },
+  marketplace: {
+    chandelier: "/assets/3d/marketplace/chandelier.glb",
+    sofa: "/assets/3d/marketplace/sofa.glb"
+  }
+};</code></pre>
+<h3>8.4 Interaction and performance rules</h3>
+<ul><li>Use React Three Fiber/Three.js for 3D scenes and Drei helpers where useful; use CSS/GSAP for non-3D motion.</li><li>Support mouse, touch and keyboard alternatives. Provide visible controls and a reset-camera action for model viewers.</li><li>Respect <code>prefers-reduced-motion</code>; disable or simplify non-essential animation when requested by the operating system.</li><li>Set practical limits for model file size, texture resolution, polygon count and concurrent WebGL scenes; establish budgets after testing on representative devices.</li><li>Do not put critical text, prices, booking buttons or forms inside a 3D canvas.</li><li>Do not autoplay audio. Avoid aggressive cursor-follow effects or motion that interferes with reading.</li><li>Measure Core Web Vitals and real device performance. Load the hero poster immediately and hydrate the 3D scene progressively.</li></ul>
+<h3>8.5 What the IDE must do with the user's assets</h3>
+<p>Before coding the 3D scenes, ask the user to place or upload their downloaded asset folder into the project. Inspect filenames and formats; do not invent asset filenames. Generate an asset inventory and report unsupported, oversized or broken files. Map actual files to the manifest. If no usable model is available for a section, use a polished image placeholder rather than a broken viewer.</p>
+</section>
+
+<section id="architecture">
+<h2>9. Technical architecture</h2>
+<p>Recommended architecture is a modular full-stack web application. If the IDE starts from an existing repository, inspect its stack first and adapt rather than replacing it without approval.</p>
+<table><tr><th>Layer</th><th>Recommended option</th><th>Notes</th></tr>
+<tr><td>Frontend</td><td>React + TypeScript + Vite or Next.js</td><td>Choose one framework based on SEO and repository requirements. Next.js is suitable where server rendering and public SEO pages are priorities.</td></tr>
+<tr><td>UI styling</td><td>Tailwind CSS + accessible component system</td><td>Use reusable design tokens and responsive layouts.</td></tr>
+<tr><td>3D</td><td>Three.js + React Three Fiber + Drei</td><td>Use GLB/GLTF models, lazy-loaded scenes and image fallbacks.</td></tr>
+<tr><td>Animation</td><td>GSAP and CSS transitions</td><td>Use for timeline/scroll interactions; avoid competing animation systems on the same element.</td></tr>
+<tr><td>Backend</td><td>NestJS (Node.js/TypeScript) or equivalent modular API</td><td>Use service/domain layers and validation. Keep business logic out of UI components.</td></tr>
+<tr><td>Database</td><td>PostgreSQL</td><td>Relational data, constraints, migrations and transactional financial operations.</td></tr>
+<tr><td>ORM</td><td>Prisma or TypeORM</td><td>Choose one; maintain reviewed migrations.</td></tr>
+<tr><td>Authentication</td><td>Secure session or access/refresh token design</td><td>Use secure cookies where appropriate, MFA for privileged roles and verified email/phone flows.</td></tr>
+<tr><td>Media storage</td><td>S3-compatible storage or Cloudinary</td><td>Store images, videos, PDFs and approved 3D models; use signed URLs for private files.</td></tr>
+<tr><td>Payments</td><td>Razorpay or another supported provider</td><td>Confirm business eligibility, current fees, webhook design and settlement rules before production.</td></tr>
+<tr><td>Notifications</td><td>Email provider + WhatsApp Business/SMS provider</td><td>Consent, templates, delivery tracking and retries.</td></tr>
+<tr><td>Hosting</td><td>Frontend hosting + managed API/database</td><td>Separate staging and production environments; managed database backups.</td></tr>
+</table>
+<h3>9.1 Architectural principles</h3>
+<ul><li>Modular monolith initially; avoid microservices until real scale or team boundaries justify them.</li><li>REST API with documented OpenAPI/Swagger contract; use version prefix such as <code>/api/v1</code>.</li><li>Domain modules: Identity, Customers, CRM, Events, Catalogue, Vendors, Orders, Quotations, Payments, Expenses, Inventory, Tasks, Notifications, Media and Reporting.</li><li>Use database transactions for quotation approval, order confirmation, inventory reservation, payment recording and settlement.</li><li>Use background jobs for notifications, PDF generation, media processing and scheduled reminders.</li><li>Use audit events for important changes, especially prices, approvals, payment records, refunds, role changes and vendor settlements.</li><li>Use environment variables/secrets management. Never commit API keys, credentials or production secrets.</li></ul>
+<h3>9.2 Suggested repository structure</h3>
+<pre><code>event-platform/
+  apps/
+    web/                    # public website + customer portal
+    admin/                  # organizer/admin workspace (can share web app)
+    vendor/                 # vendor workspace (can share web app)
+    api/                    # backend API
+  packages/
+    ui/                     # shared components and design tokens
+    contracts/              # shared types and API schemas
+    config/                 # lint, TypeScript and tooling config
+  prisma/ or database/
+    schema/
+    migrations/
+    seed/
+  public/
+    assets/
+      images/
+      videos/
+      3d/
+        hero/
+        categories/
+        marketplace/
+        venues/
+      posters/
+  docs/
+    architecture/
+    api/
+    testing/
+  tests/
+    e2e/
+    integration/
+  .env.example
+  README.md</code></pre>
+<p>The exact structure may be adjusted to the IDE's chosen framework. Do not create separate apps unnecessarily if a single role-aware application is simpler to maintain.</p>
+</section>
+
+<section id="data">
+<h2>10. Core database model and relationships</h2>
+<p>Use UUID primary keys (or another consistent non-guessable ID strategy), timestamps, indexes, foreign keys and soft-delete/archive rules where appropriate. Store money as integer minor units (e.g. paise) or fixed-precision decimal; never use floating-point arithmetic for money.</p>
+<table><tr><th>Entity</th><th>Important fields / relationships</th></tr>
+<tr><td>users</td><td>id, name, email, phone, password_hash/identity_provider_id, status, created_at</td></tr>
+<tr><td>roles / user_roles</td><td>Role definitions and user-role assignments; scope permissions to business or event where required.</td></tr>
+<tr><td>customers</td><td>id, user_id nullable, contact details, preferences, consent metadata.</td></tr>
+<tr><td>leads</td><td>id, customer/contact data, event_type, date, location, guest_count, budget, source, status, assigned_to.</td></tr>
+<tr><td>events</td><td>id, event_code, customer_id, title, type, start/end, venue, guest_count, status, manager_id, budget.</td></tr>
+<tr><td>event_functions</td><td>Optional child functions under an event series: function type, date/time, venue and sequence.</td></tr>
+<tr><td>event_tasks</td><td>event_id, title, assigned_to, due_at, status, priority, dependency, completion details.</td></tr>
+<tr><td>vendors</td><td>id, user_id, business name, contacts, service area, verification status, documents.</td></tr>
+<tr><td>categories</td><td>id, parent_id, name, slug, display_order, active.</td></tr>
+<tr><td>listings</td><td>id, owner_type, vendor_id nullable, category_id, title, description, listing_type, price model, status, service area, policies.</td></tr>
+<tr><td>listing_media</td><td>listing_id, media type, storage key, poster key, alt text, sort order, license metadata.</td></tr>
+<tr><td>availability</td><td>listing_id or resource_id, start/end, quantity, status, source booking/order.</td></tr>
+<tr><td>quotes / quote_versions</td><td>event_id, version, status, valid_until, subtotal, tax, discount, total, terms, approved_by, approved_at.</td></tr>
+<tr><td>quote_items</td><td>quote_version_id, listing_id nullable, description snapshot, quantity, unit price, tax and total snapshots.</td></tr>
+<tr><td>orders / order_items</td><td>customer_id, event_id nullable, source, status, listing/vendor reference, item snapshots, dates, quantities and amounts.</td></tr>
+<tr><td>payments</td><td>customer_id, event_id/order_id, provider, provider_reference, amount, currency, status, method, idempotency key.</td></tr>
+<tr><td>refunds</td><td>payment_id, amount, reason, status, provider_reference, approved_by.</td></tr>
+<tr><td>expenses</td><td>event_id, category, vendor_id nullable, amount, tax fields, receipt, approval status.</td></tr>
+<tr><td>vendor_payables</td><td>vendor_id, event_id/order_id, agreed amount, approved adjustments, due date, status.</td></tr>
+<tr><td>vendor_settlements</td><td>vendor_payable_id, amount, payment date, method, reference, recorded_by.</td></tr>
+<tr><td>inventory_items</td><td>item code, name, quantity, condition, storage location, ownership and maintenance state.</td></tr>
+<tr><td>inventory_reservations</td><td>inventory_item_id, event_id/order_id, quantity, start/end, dispatch/return status.</td></tr>
+<tr><td>documents / media</td><td>owner type/id, storage key, access level, file metadata and retention status.</td></tr>
+<tr><td>notifications</td><td>recipient, channel, template, status, provider reference, retry count.</td></tr>
+<tr><td>audit_logs</td><td>actor, action, entity type/id, before/after summary, timestamp, request metadata.</td></tr>
+</table>
+<h3>10.1 Critical relationship rules</h3>
+<ul><li>A customer can have many events; an event can have many functions, tasks, quotations and orders.</li><li>An order may be standalone or linked to one event. Event-linked orders must appear in the event budget.</li><li>A listing belongs to either the organizer or one vendor. Enforce exactly one valid owner.</li><li>Quote and order line items retain price/description snapshots so later catalogue edits do not rewrite historical transactions.</li><li>Payments may be allocated across an event invoice/order according to explicit allocation records; do not infer allocation from amount alone.</li><li>Vendor settlement records must reference an approved payable and must not exceed its outstanding balance unless an authorized adjustment is recorded.</li><li>Availability and inventory reservations must be concurrency-safe to prevent double booking.</li></ul>
+</section>
+
+<section id="api">
+<h2>11. API design — initial endpoint catalogue</h2>
+<p>All endpoints must validate inputs, authenticate/authorize protected requests, return consistent error shapes and log request IDs. Use pagination and filtering for list endpoints.</p>
+<table><tr><th>Area</th><th>Example endpoints</th></tr>
+<tr><td>Auth</td><td><code>POST /api/v1/auth/login</code>, <code>POST /auth/logout</code>, <code>POST /auth/refresh</code>, <code>POST /auth/forgot-password</code></td></tr>
+<tr><td>Public content</td><td><code>GET /public/categories</code>, <code>GET /public/listings</code>, <code>GET /public/listings/:slug</code>, <code>POST /public/enquiries</code></td></tr>
+<tr><td>Customers</td><td><code>GET/POST /customers</code>, <code>GET/PATCH /customers/:id</code></td></tr>
+<tr><td>Leads</td><td><code>GET/POST /leads</code>, <code>PATCH /leads/:id/status</code>, <code>POST /leads/:id/convert</code></td></tr>
+<tr><td>Events</td><td><code>GET/POST /events</code>, <code>GET/PATCH /events/:id</code>, <code>GET /events/:id/timeline</code>, <code>POST /events/:id/tasks</code></td></tr>
+<tr><td>Marketplace</td><td><code>GET/POST /listings</code>, <code>PATCH /listings/:id</code>, <code>POST /listings/:id/submit-review</code>, <code>POST /listings/:id/approve</code></td></tr>
+<tr><td>Availability</td><td><code>GET /listings/:id/availability</code>, <code>POST /availability/holds</code>, <code>POST /availability/confirm</code></td></tr>
+<tr><td>Orders</td><td><code>POST /orders</code>, <code>GET /orders/:id</code>, <code>POST /orders/:id/approve</code>, <code>POST /orders/:id/cancel</code></td></tr>
+<tr><td>Quotes</td><td><code>POST /events/:id/quotes</code>, <code>POST /quotes/:id/versions</code>, <code>POST /quotes/:id/send</code>, <code>POST /quotes/:id/approve</code></td></tr>
+<tr><td>Payments</td><td><code>POST /payments/create-checkout</code>, <code>POST /payments/webhook</code>, <code>GET /events/:id/payments</code>, <code>POST /payments/:id/refunds</code></td></tr>
+<tr><td>Finance</td><td><code>GET /finance/receivables</code>, <code>POST /expenses</code>, <code>POST /vendor-settlements</code>, <code>GET /reports/event-profitability</code></td></tr>
+<tr><td>Vendors</td><td><code>POST /vendors/apply</code>, <code>GET /vendor/assignments</code>, <code>PATCH /vendor/assignments/:id/status</code></td></tr>
+<tr><td>Media</td><td><code>POST /media/upload-url</code>, <code>POST /media/complete</code>, <code>DELETE /media/:id</code></td></tr>
+</table>
+<p>Endpoint list is a starting contract. The implementation must generate OpenAPI documentation and define exact request/response schemas, error codes, permission rules and state transitions.</p>
+</section>
+
+<section id="security">
+<h2>12. Security, privacy and operational controls</h2>
+<ul><li>Use secure password hashing through a maintained library; never store plaintext passwords.</li><li>Enforce server-side RBAC and object-level authorization on every customer, event, order, document and vendor resource.</li><li>Protect against SQL injection, XSS, CSRF (where cookie-based sessions apply), SSRF, insecure direct object references and mass assignment.</li><li>Rate-limit login, OTP, enquiry, search and payment-related endpoints; add bot protection to public forms where needed.</li><li>Validate and scan uploads; restrict file type/size; store private documents in private buckets with expiring signed URLs.</li><li>Encrypt traffic with HTTPS; protect secrets; rotate keys; use separate development, staging and production credentials.</li><li>Maintain audit logs for privileged and financial actions. Restrict audit-log access and avoid storing unnecessary sensitive data in logs.</li><li>Back up database and media; define recovery point and recovery time objectives and test restoration.</li><li>Implement consent and privacy notices for customer communications and gallery publication. Follow applicable Indian privacy, consumer, tax and payment requirements with professional review.</li><li>Provide account deactivation/data retention workflows consistent with legal and contractual obligations.</li></ul>
+</section>
+
+<section id="phases">
+<h2>13. Phase-wise development and delivery plan</h2>
+<p>Build sequentially with a working, testable application at the end of every phase. Each phase below includes scope, outputs and exit criteria. Estimate duration only after repository inspection, asset review and confirmation of team size.</p>
+<div class="phase"><h3>Phase 0 — Discovery, repository audit and design system</h3><div class="body"><p><strong>Work:</strong> Confirm business name, service geography, event types, quotation/payment rules, cancellation policy, user roles, marketplace rules and brand identity. Inspect downloaded 3D assets and licenses. Review the IDE repository and existing code before changing anything.</p><p><strong>Deliverables:</strong> Requirements register, sitemap, user journeys, design tokens, clickable wireframes, asset inventory, technical decisions, risks and prioritized backlog.</p><p><strong>Exit:</strong> Stakeholder approves core workflows, page list, visual direction and MVP scope.</p></div></div>
+<div class="phase"><h3>Phase 1 — Project foundation and secure identity</h3><div class="body"><p><strong>Work:</strong> Set up repository, environments, formatting/linting, CI, database, migrations, API skeleton, frontend routing, shared UI components, authentication, password recovery, user/role model and audit foundation.</p><p><strong>Deliverables:</strong> Running development/staging build, login/logout, protected routes, role-aware navigation, seed data and environment documentation.</p><p><strong>Exit:</strong> Tests prove users cannot access routes or records outside their permissions.</p></div></div>
+<div class="phase"><h3>Phase 2 — Public website and enquiry CRM</h3><div class="body"><p><strong>Work:</strong> Build responsive home, about, events, services, gallery, packages, contact and enquiry pages. Add SEO metadata, accessible forms, enquiry API, lead pipeline, follow-ups and staff assignment.</p><p><strong>Deliverables:</strong> Public website connected to CRM; enquiries appear in organizer dashboard.</p><p><strong>Exit:</strong> Mobile/desktop forms validate, spam controls work and enquiry-to-lead flow is tested end-to-end.</p></div></div>
+<div class="phase"><h3>Phase 3 — Organizer dashboard and event management</h3><div class="body"><p><strong>Work:</strong> Dashboard KPIs, customer records, lead conversion, event creation/editing, multi-function event support, event timeline, tasks, files and staff assignments.</p><p><strong>Deliverables:</strong> Organizer can create and operate a complete event workspace.</p><p><strong>Exit:</strong> Event states, permissions, task assignments and audit records pass integration tests.</p></div></div>
+<div class="phase"><h3>Phase 4 — Marketplace catalogue and vendor onboarding</h3><div class="body"><p><strong>Work:</strong> Categories, listing CRUD, organizer listings, vendor applications, vendor approval, listing moderation, search/filter, service areas, media and pricing models.</p><p><strong>Deliverables:</strong> Public catalogue plus organizer/vendor catalogue workspaces.</p><p><strong>Exit:</strong> Vendor cannot publish unapproved listings; listing ownership and permissions are enforced.</p></div></div>
+<div class="phase"><h3>Phase 5 — Booking, availability and event integration</h3><div class="body"><p><strong>Work:</strong> Marketplace enquiry/cart, event-linked shopping list, availability checks, rental inventory reservations, order creation, vendor assignment, order status and event budget integration.</p><p><strong>Deliverables:</strong> Customer can request services; organizer can review, confirm and connect orders to events.</p><p><strong>Exit:</strong> No double booking in concurrency tests; event-linked orders appear exactly once in event financial/operational views.</p></div></div>
+<div class="phase"><h3>Phase 6 — Quotations, invoices and customer portal</h3><div class="body"><p><strong>Work:</strong> Quote builder, version history, optional items, terms, customer approval/revision, PDF generation, customer portal, booking documents and payment schedules.</p><p><strong>Deliverables:</strong> Complete enquiry-to-approved-quotation customer journey.</p><p><strong>Exit:</strong> Approved versions are immutable; approval and revision history is auditable.</p></div></div>
+<div class="phase"><h3>Phase 7 — Payments, expenses and vendor settlements</h3><div class="body"><p><strong>Work:</strong> Integrate selected payment provider in test mode, webhook verification, receipts, manual payment entry, refunds, expense records, vendor payables and settlement ledger.</p><p><strong>Deliverables:</strong> Reconciled event finance view and downloadable financial documents.</p><p><strong>Exit:</strong> Duplicate webhook, failed payment, partial payment, refund and settlement tests pass; accountant/business owner approves calculations.</p></div></div>
+<div class="phase"><h3>Phase 8 — 3D experience and asset integration</h3><div class="body"><p><strong>Work:</strong> Integrate actual downloaded GLB/GLTF assets, hero scene, category objects, listing viewer, optional venue preview, interaction controls, posters and fallbacks. Optimize models and measure device performance.</p><p><strong>Deliverables:</strong> Branded 3D experience across selected pages with static fallback.</p><p><strong>Exit:</strong> No broken assets; keyboard/touch controls and reduced-motion behavior work; agreed performance budgets are met on target devices.</p></div></div>
+<div class="phase"><h3>Phase 9 — Operations, notifications and reporting</h3><div class="body"><p><strong>Work:</strong> Inventory dispatch/returns, staff operations, vendor milestones, notification templates/queues, dashboards, event profitability, receivables, vendor performance and exports.</p><p><strong>Deliverables:</strong> Operationally complete organizer/vendor workspaces.</p><p><strong>Exit:</strong> Notification retries, access controls and report totals reconcile with source records.</p></div></div>
+<div class="phase"><h3>Phase 10 — Hardening, UAT and production launch</h3><div class="body"><p><strong>Work:</strong> Security review, accessibility, performance, SEO, browser/device testing, backup restore test, production secrets, domain/DNS, monitoring, analytics, support procedures and staff training.</p><p><strong>Deliverables:</strong> Production deployment, runbook, rollback plan, admin guide and launch checklist.</p><p><strong>Exit:</strong> All critical acceptance criteria pass; no unresolved critical/high severity defects; business owner signs off.</p></div></div>
+</section>
+
+<section id="testing">
+<h2>14. Testing strategy</h2>
+<h3>14.1 Test levels</h3>
+<table><tr><th>Test type</th><th>Coverage</th></tr>
+<tr><td>Unit tests</td><td>Pricing, tax/discount calculations, state transitions, permissions, availability and financial balances.</td></tr>
+<tr><td>API integration</td><td>Database transactions, authorization, validation, payment webhooks, uploads and notification queues.</td></tr>
+<tr><td>End-to-end</td><td>Enquiry → lead → event → quote → approval → payment → marketplace order → event completion.</td></tr>
+<tr><td>Security</td><td>Role escalation, IDOR, injection, XSS, CSRF, upload abuse, rate limits, webhook spoofing and secrets exposure.</td></tr>
+<tr><td>Performance</td><td>Page load, API latency, large catalogue, concurrent availability reservations and 3D asset loading.</td></tr>
+<tr><td>Accessibility</td><td>Keyboard navigation, labels, contrast, focus order, screen-reader names, reduced motion and non-WebGL fallback.</td></tr>
+<tr><td>Compatibility</td><td>Current major desktop/mobile browsers, common Android/iOS devices and varying network speeds.</td></tr>
+<tr><td>UAT</td><td>Organizer, event manager, finance staff, vendor and customer execute real business scenarios using test data.</td></tr>
+</table>
+<h3>14.2 Mandatory business test scenarios</h3>
+<ul class="checklist"><li>Public visitor submits enquiry and organizer receives one lead.</li><li>Duplicate enquiry is detected without losing the customer's new information.</li><li>Lead is converted into event and customer data is not duplicated incorrectly.</li><li>Event with multiple functions has correct dates, venues and schedules.</li><li>Organizer and vendor listings display correct ownership and approval state.</li><li>Vendor cannot edit another vendor's listing or view another vendor's private settlement details.</li><li>Unavailable service cannot be confirmed for overlapping dates.</li><li>Rental quantity cannot be reserved beyond stock availability.</li><li>Marketplace order linked to an event appears in that event exactly once.</li><li>Quotation version history is retained after revision.</li><li>Customer can approve only the currently valid quotation version.</li><li>Payment webhook cannot create duplicate receipt on retry.</li><li>Failed payment does not mark an event as paid or confirmed incorrectly.</li><li>Refund is linked to original payment and does not erase payment history.</li><li>Vendor settlement cannot exceed approved payable without an adjustment.</li><li>Event profit report reconciles with approved revenue and direct expenses.</li><li>3D asset failure shows poster fallback and leaves page usable.</li><li>Customer cannot access another customer's event, invoice or private file by changing an ID.</li><li>Backup restoration is demonstrated in a non-production environment.</li></ul>
+<h3>14.3 Definition of done for every phase</h3>
+<ul><li>Requirements and edge cases are documented.</li><li>Responsive UI is complete and accessible for the relevant workflow.</li><li>Backend validation and server-side permissions are implemented.</li><li>Database migration and rollback approach are reviewed.</li><li>Unit/integration/E2E tests appropriate to the phase pass.</li><li>No new TypeScript, lint or build errors.</li><li>Loading, empty, success and error states exist.</li><li>Changes are documented and reviewed before moving to the next phase.</li></ul>
+</section>
+
+<section id="deployment">
+<h2>15. Deployment and release plan</h2>
+<h3>15.1 Environments</h3>
+<ul><li><strong>Local:</strong> developer machine, local database and test credentials.</li><li><strong>Development:</strong> shared integration environment for active work.</li><li><strong>Staging:</strong> production-like environment for UAT, payment-provider test mode and release verification.</li><li><strong>Production:</strong> live domain, live provider credentials, monitored database and restricted access.</li></ul>
+<h3>15.2 Release pipeline</h3>
+<pre><code>Developer branch
+  → Pull request / code review
+  → Formatting + lint + type check
+  → Unit and integration tests
+  → Build frontend and backend
+  → Dependency/security checks
+  → Deploy to staging
+  → Database migration review
+  → UAT and smoke tests
+  → Approved production release
+  → Production smoke tests
+  → Monitor errors, payments and performance
+  → Roll back if release health checks fail</code></pre>
+<h3>15.3 Production checklist</h3>
+<ul class="checklist"><li>Domain, DNS and HTTPS certificate configured.</li><li>Production environment variables and secrets stored securely.</li><li>Database backups, retention and restore process verified.</li><li>Migration plan reviewed and tested on staging snapshot.</li><li>Payment provider live account and webhook endpoint verified.</li><li>Email/WhatsApp sender identities and templates approved.</li><li>Storage access rules and upload limits verified.</li><li>Admin MFA and least-privilege accounts enabled.</li><li>Monitoring, error reporting, uptime alerts and log retention enabled.</li><li>Privacy policy, terms, cancellation/refund policy and consent language published.</li><li>SEO metadata, sitemap, robots rules and analytics consent configuration reviewed.</li><li>Rollback procedure and responsible contact documented.</li><li>Staff training and customer support process completed.</li></ul>
+<h3>15.4 Monitoring</h3>
+<p>Track frontend errors, API error rate, response latency, database health, queue backlog, payment success/failure, webhook failures, notification delivery, storage usage, 3D asset errors and Core Web Vitals. Alert on abnormal payment or settlement behavior.</p>
+</section>
+
+<section id="acceptance">
+<h2>16. Production acceptance criteria</h2>
+<p>The product is ready for launch only when all critical items below are verified by the business owner and technical lead.</p>
+<ul class="checklist"><li>All four experiences work: public site, organizer dashboard, vendor portal and customer portal.</li><li>Organizer can manage the complete lead-to-event lifecycle.</li><li>Organizer and independent vendors can create listings with appropriate approval controls.</li><li>Customers can browse the marketplace and submit booking requests.</li><li>Event-linked marketplace orders are visible in the event workspace and budget.</li><li>Organizer-controlled payment collection, receipts, refunds and vendor settlements reconcile.</li><li>Quotation versioning, customer approval and invoice generation work.</li><li>Availability and inventory prevent double booking.</li><li>Role and record-level access tests pass.</li><li>Downloaded 3D assets are inventoried, licensed, optimized and displayed with fallbacks.</li><li>Mobile usability, accessibility and performance targets are met.</li><li>Backups, monitoring, incident response and rollback are ready.</li><li>Business policies and legal/accounting review are complete.</li></ul>
+</section>
+
+<section id="ide">
+<h2>17. Master instructions to give your AI IDE</h2>
+<div class="callout"><strong>Recommended approach:</strong> First provide this HTML blueprint to the IDE as project documentation. Then use the phase prompts below one at a time. Do not ask the IDE to build all phases in a single generation.</div>
+<h3>Initial IDE prompt — inspect and plan</h3>
+<pre><code>You are the lead product architect and senior full-stack engineer for this
+Event Management and Commercial Marketplace platform.
+
+Read the complete development blueprint in the project documentation before
+making changes.
+
+FIRST TASK — DO NOT START FULL IMPLEMENTATION:
+1. Inspect the entire existing repository and identify its framework, scripts,
+   dependencies, current features and build/test status.
+2. Do not delete, replace or restructure working code without explaining why
+   and receiving approval.
+3. Create a requirements checklist mapped to the blueprint.
+4. Identify missing business decisions and list assumptions separately.
+5. Inspect the user's downloaded 3D asset folder. Do not invent filenames.
+   Produce an asset inventory with file format, size, preview, proposed usage
+   and any licensing/optimization concern.
+6. Propose the architecture, repository structure, database ERD and API modules.
+7. Create a phase-wise task plan with dependencies and acceptance criteria.
+8. Identify security, privacy, payment, performance and deployment risks.
+9. Report the findings and wait for approval before implementing Phase 1.
+
+Use TypeScript, reusable components, server-side authorization, validated API
+contracts, database migrations and automated tests. Keep business logic out
+of UI components. Never use mock data as if it were production data.
+Clearly label any demo-only data and integrations.</code></pre>
+<h3>Phase execution prompt template</h3>
+<pre><code>Implement PHASE [NUMBER — NAME] from the approved project blueprint only.
+
+Before coding:
+- Re-read the phase scope, dependencies and exit criteria.
+- Inspect relevant existing files and preserve working functionality.
+- State the implementation plan and files/modules expected to change.
+
+During implementation:
+- Build the complete user workflow, not only static UI.
+- Add database migrations, API validation and server-side permissions.
+- Add loading, empty, success and error states.
+- Add unit/integration/E2E tests appropriate to the scope.
+- Use real API/database integration for completed features.
+- Do not hard-code secrets or invent external integration credentials.
+- Do not claim a payment, notification or booking is successful without
+  verified server/provider confirmation.
+
+After implementation:
+- Run formatter, lint, type-check, tests and production build.
+- Fix all errors introduced by this phase.
+- Summarize files changed, database changes, routes/endpoints, tests run,
+  results, known limitations and manual setup required.
+- Demonstrate the acceptance criteria.
+- Stop and wait for approval before starting the next phase.</code></pre>
+<h3>Phase prompts</h3>
+<ol><li><strong>Phase 0:</strong> Audit repository, clarify business rules, inspect downloaded 3D assets, create sitemap, wireframes, ERD and implementation backlog. No feature coding.</li><li><strong>Phase 1:</strong> Set up project foundation, database migrations, authentication, roles, protected routes, shared design system and CI.</li><li><strong>Phase 2:</strong> Build public marketing website, SEO pages, enquiry forms and organizer CRM lead pipeline.</li><li><strong>Phase 3:</strong> Build organizer dashboard, customers, event projects, multi-function events, timeline, tasks and staff assignment.</li><li><strong>Phase 4:</strong> Build marketplace categories, organizer listings, vendor onboarding, moderation, catalogue search and listing detail pages.</li><li><strong>Phase 5:</strong> Build availability, cart/request flow, event-linked shopping list, orders, vendor assignments and inventory reservation.</li><li><strong>Phase 6:</strong> Build quotation versions, approval workflow, customer portal, PDFs and payment schedules.</li><li><strong>Phase 7:</strong> Integrate payment provider in test mode, webhooks, receipts, refunds, expenses, vendor payables and settlements.</li><li><strong>Phase 8:</strong> Integrate the user's actual 3D assets, model viewer, hero scene, category previews, fallbacks and performance optimization.</li><li><strong>Phase 9:</strong> Complete operations, inventory returns, staff workflows, notification queue, reports and exports.</li><li><strong>Phase 10:</strong> Complete security, accessibility, performance, UAT, deployment, monitoring, backups and launch readiness.</li></ol>
+<h3>IDE rules that must always be followed</h3>
+<ul><li>Never skip phases or silently change approved business logic.</li><li>Never expose private customer/vendor data in public APIs.</li><li>Never calculate money with JavaScript floating-point arithmetic.</li><li>Never trust payment success from the browser; verify provider webhooks.</li><li>Never overwrite approved quotation/order snapshots when catalogue prices change.</li><li>Never allow unapproved vendor listings to become public.</li><li>Never use a 3D canvas as the only way to access information or controls.</li><li>Never mark features complete when only a static mockup exists.</li><li>When a requirement is ambiguous, document the assumption and ask before implementing high-impact behavior.</li></ul>
+</section>
+
+<section id="questions">
+<h2>18. Business decisions to confirm before production</h2>
+<p>The blueprint can guide initial development, but these items must be confirmed with the organizer before they become fixed rules.</p>
+<table><tr><th>Decision</th><th>Questions to settle</th></tr>
+<tr><td>Brand and domain</td><td>Business name, logo, domain, language and visual identity?</td></tr>
+<tr><td>Service geography</td><td>Which city/districts/states are served? Are travel and accommodation charged separately?</td></tr>
+<tr><td>Customer booking model</td><td>Can customers confirm directly, or must the organizer approve every booking?</td></tr>
+<tr><td>Marketplace pricing</td><td>Are vendor prices public, quote-only, or both? Can organizer adjust markup?</td></tr>
+<tr><td>Vendor commercial terms</td><td>Commission, fixed fee or negotiated cost? What are payment milestones and settlement timelines?</td></tr>
+<tr><td>Payment policy</td><td>Advance amount, milestone schedule, accepted methods, refund and cancellation rules?</td></tr>
+<tr><td>Tax and invoicing</td><td>Business registration, GST applicability, invoice numbering and accountant-approved tax configuration?</td></tr>
+<tr><td>Event structure</td><td>Should one celebration contain multiple separately scheduled functions?</td></tr>
+<tr><td>Inventory</td><td>Which items are owned, rented from third parties or sourced per event?</td></tr>
+<tr><td>Languages</td><td>English only initially, or Telugu/Hindi support at launch?</td></tr>
+<tr><td>Communications</td><td>WhatsApp Business provider, SMS/email provider and consent process?</td></tr>
+<tr><td>3D assets</td><td>Which files are available, what are their formats and licenses, and which scenes should use them?</td></tr>
+</table>
+<div class="callout"><strong>Recommended MVP:</strong> Launch first with the public website, enquiry CRM, organizer event dashboard, organizer/vendor catalogue, booking requests, quotations and organizer-controlled payment tracking. Add advanced venue configurators and complex 3D customization after the core booking and finance workflows are stable.</div>
+</section>
+
+<section>
+<h2>Final product principle</h2>
+<p>Build a business system first and a visual experience around it. The website should attract customers with premium 3D design, while the connected platform should reliably manage every enquiry, event, product, vendor, quotation, payment, expense and settlement.</p>
+<p><strong>Success means:</strong> A customer can discover, plan and book an event; the organizer can control the entire business; vendors can fulfil assigned work; and every commercial transaction can be traced back to the relevant order or event.</p>
+</section>
+</main>
+</div>
+<footer>
+<strong>Event Management & Commercial Marketplace — Development Blueprint</strong><br>
+Prepared as an implementation specification. Replace assumptions with approved business rules before production launch.
+</footer>
+</body>
+</html>

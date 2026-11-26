@@ -1,0 +1,33 @@
+{
+  "name": "event-platform",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Premium Event Management & Commercial Marketplace Platform",
+  "scripts": {
+    "dev": "npm run --prefix apps/web dev",
+    "build": "npm run --prefix apps/web build",
+    "build:all": "npm run --prefix apps/web build && npm run --prefix apps/api build",
+    "build:web": "npm run --prefix apps/web build",
+    "build:api": "npm run --prefix apps/api build",
+    "dev:web": "npm run --prefix apps/web dev",
+    "dev:api": "npm run --prefix apps/api dev",
+    "turbo:build": "turbo build",
+    "turbo:dev": "turbo dev",
+    "lint": "turbo lint",
+    "typecheck": "turbo typecheck",
+    "test": "turbo test",
+    "db:generate": "cd apps/api && npx prisma generate",
+    "db:migrate": "cd apps/api && npx prisma migrate dev",
+    "db:seed": "cd apps/api && npx prisma db seed",
+    "db:studio": "cd apps/api && npx prisma studio",
+    "clean": "turbo clean && rimraf node_modules"
+  },
+  "devDependencies": {
+    "turbo": "^2.3.0",
+    "rimraf": "^6.0.1"
+  },
+  "packageManager": "pnpm@9.15.0",
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

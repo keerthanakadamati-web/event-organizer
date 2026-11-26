@@ -1,0 +1,627 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ─── Enums ──────────────────────────────────────────────────────────────────
+
+enum UserStatus {
+  ACTIVE
+  INACTIVE
+  SUSPENDED
+  PENDING_VERIFICATION
+}
+
+enum LeadStatus {
+  NEW
+  CONTACTED
+  REQUIREMENTS_COLLECTED
+  QUOTATION_IN_PROGRESS
+  QUOTED
+  NEGOTIATION
+  WON
+  LOST
+}
+
+enum EventStatus {
+  DRAFT
+  TENTATIVE
+  QUOTED
+  AWAITING_ADVANCE
+  CONFIRMED
+  PLANNING
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+  ARCHIVED
+}
+
+enum TaskStatus {
+  PENDING
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+}
+
+enum TaskPriority {
+  LOW
+  MEDIUM
+  HIGH
+  URGENT
+}
+
+enum VerificationStatus {
+  PENDING
+  VERIFIED
+  REJECTED
+  SUSPENDED
+}
+
+enum OwnerType {
+  ORGANIZER
+  VENDOR
+}
+
+enum ListingType {
+  PHYSICAL_PRODUCT
+  RENTAL_PRODUCT
+  FIXED_SERVICE
+  PER_PERSON_SERVICE
+  PACKAGE
+  CUSTOM_QUOTE
+}
+
+enum PriceModel {
+  FIXED
+  PER_HOUR
+  PER_DAY
+  PER_PERSON
+  PER_UNIT
+  PACKAGE
+  QUOTE_REQUIRED
+}
+
+enum ListingStatus {
+  DRAFT
+  PENDING_REVIEW
+  APPROVED
+  REJECTED
+  PAUSED
+  ARCHIVED
+}
+
+enum MediaType {
+  IMAGE
+  VIDEO
+  MODEL_3D
+  DOCUMENT
+}
+
+enum QuotationStatus {
+  DRAFT
+  SENT
+  APPROVED
+  REJECTED
+  REVISION_REQUESTED
+  SUPERSEDED
+}
+
+enum OrderStatus {
+  DRAFT
+  PENDING_APPROVAL
+  APPROVED
+  CONFIRMED
+  IN_PROGRESS
+  DELIVERED
+  COMPLETED
+  CANCELLED
+}
+
+enum PaymentStatus {
+  PENDING
+  PROCESSING
+  SUCCESS
+  FAILED
+  REFUNDED
+}
+
+enum RefundStatus {
+  PENDING
+  PROCESSING
+  COMPLETED
+  FAILED
+}
+
+enum ApprovalStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum PayableStatus {
+  PENDING
+  PARTIALLY_PAID
+  PAID
+  DISPUTED
+}
+
+enum DispatchStatus {
+  RESERVED
+  DISPATCHED
+  RETURNED
+  DAMAGED
+  LOST
+}
+
+enum NotificationStatus {
+  PENDING
+  SENT
+  DELIVERED
+  FAILED
+}
+
+// ─── Models ─────────────────────────────────────────────────────────────────
+
+model User {
+  id           String     @id @default(uuid())
+  name         String
+  email        String     @unique
+  phone        String     @unique
+  passwordHash String
+  status       UserStatus @default(PENDING_VERIFICATION)
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+
+  // Relations
+  userRoles          UserRole[]
+  assignedLeads      Lead[]               @relation("LeadAssignee")
+  managedEvents      Event[]              @relation("EventManager")
+  assignedTasks      EventTask[]          @relation("TaskAssignee")
+  vendor             Vendor?
+  approvedQuotations Quotation[]          @relation("QuotationApprover")
+  approvedRefunds    Refund[]             @relation("RefundApprover")
+  vendorSettlements  VendorSettlement[]   @relation("SettlementRecorder")
+  notifications      Notification[]
+  auditLogs          AuditLog[]
+  customer           Customer?
+
+  @@index([email])
+  @@index([phone])
+}
+
+model Role {
+  id          String     @id @default(uuid())
+  name        String     @unique
+  description String?
+
+  userRoles UserRole[]
+}
+
+model UserRole {
+  userId String
+  roleId String
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  role Role @relation(fields: [roleId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, roleId])
+  @@id([userId, roleId])
+}
+
+model Customer {
+  id               String   @id @default(uuid())
+  userId           String?  @unique
+  name             String
+  email            String?
+  phone            String?
+  preferredContact String?
+  metadata         Json     @default("{}")
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  user     User?     @relation(fields: [userId], references: [id], onDelete: SetNull)
+  leads    Lead[]
+  events   Event[]
+  orders   Order[]
+  payments Payment[]
+}
+
+model Lead {
+  id               String     @id @default(uuid())
+  customerId       String?
+  assignedToId     String?
+  enquiryNumber    String     @unique @default(uuid())
+  eventType        String?
+  preferredDate    DateTime?
+  location         String?
+  guestEstimate    Int?
+  budgetRange      String?
+  source           String?
+  status           LeadStatus @default(NEW)
+  notes            String?
+  message          String?
+  createdAt        DateTime   @default(now())
+  updatedAt        DateTime   @updatedAt
+
+  customer   Customer? @relation(fields: [customerId], references: [id], onDelete: SetNull)
+  assignedTo User?     @relation("LeadAssignee", fields: [assignedToId], references: [id], onDelete: SetNull)
+
+  @@index([enquiryNumber])
+}
+
+model Event {
+  id          String      @id @default(uuid())
+  eventCode   String      @unique
+  customerId  String
+  managerId   String?
+  title       String
+  eventType   String?
+  startAt     DateTime
+  endAt       DateTime
+  venue       String?
+  address     String?
+  guestCount  Int?
+  status      EventStatus @default(DRAFT)
+  budgetPaise Int         @default(0)
+  notes       String?
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+
+  customer              Customer               @relation(fields: [customerId], references: [id], onDelete: Restrict)
+  manager               User?                  @relation("EventManager", fields: [managerId], references: [id], onDelete: SetNull)
+  functions             EventFunction[]
+  tasks                 EventTask[]
+  quotations            Quotation[]
+  orders                Order[]
+  payments              Payment[]
+  expenses              Expense[]
+  vendorPayables        VendorPayable[]
+  inventoryReservations InventoryReservation[]
+
+  @@index([eventCode])
+}
+
+model EventFunction {
+  id           String   @id @default(uuid())
+  eventId      String
+  functionType String
+  startAt      DateTime
+  endAt        DateTime
+  venue        String?
+  sequence     Int
+
+  event Event @relation(fields: [eventId], references: [id], onDelete: Cascade)
+}
+
+model EventTask {
+  id              String       @id @default(uuid())
+  eventId         String
+  assignedToId    String?
+  title           String
+  status          TaskStatus   @default(PENDING)
+  priority        TaskPriority @default(MEDIUM)
+  dueAt           DateTime?
+  dependsOnId     String?
+  completionNotes String?
+  createdAt       DateTime     @default(now())
+
+  event      Event      @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  assignedTo User?      @relation("TaskAssignee", fields: [assignedToId], references: [id], onDelete: SetNull)
+  dependsOn  EventTask? @relation("TaskDependency", fields: [dependsOnId], references: [id], onDelete: SetNull)
+  dependents EventTask[] @relation("TaskDependency")
+}
+
+model Vendor {
+  id                 String             @id @default(uuid())
+  userId             String             @unique
+  businessName       String
+  contactName        String
+  phone              String
+  email              String
+  serviceArea        String?
+  verificationStatus VerificationStatus @default(PENDING)
+  categories         Json               @default("[]")
+  documents          Json?
+  createdAt          DateTime           @default(now())
+  updatedAt          DateTime           @updatedAt
+
+  user           User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  listings       Listing[]
+  orders         Order[]
+  expenses       Expense[]
+  vendorPayables VendorPayable[]
+}
+
+model Category {
+  id           String    @id @default(uuid())
+  parentId     String?
+  name         String
+  slug         String    @unique
+  displayOrder Int       @default(0)
+  active       Boolean   @default(true)
+
+  parent   Category?  @relation("CategoryTree", fields: [parentId], references: [id], onDelete: SetNull)
+  children Category[] @relation("CategoryTree")
+  listings Listing[]
+
+  @@index([slug])
+}
+
+model Listing {
+  id                String        @id @default(uuid())
+  categoryId        String
+  vendorId          String?
+  ownerType         OwnerType
+  sku               String?
+  title             String
+  description       String?
+  listingType       ListingType
+  priceModel        PriceModel
+  pricePaise        Int           @default(0)
+  pricingUnit       String?
+  serviceArea       String?
+  status            ListingStatus @default(DRAFT)
+  cancellationTerms Json?
+  publishedAt       DateTime?
+  createdAt         DateTime      @default(now())
+  updatedAt         DateTime      @updatedAt
+
+  category       Category         @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  vendor         Vendor?          @relation(fields: [vendorId], references: [id], onDelete: SetNull)
+  media          ListingMedia[]
+  availabilities Availability[]
+  quotationItems QuotationItem[]
+  orderItems     OrderItem[]
+
+  @@index([sku])
+}
+
+model ListingMedia {
+  id          String    @id @default(uuid())
+  listingId   String
+  mediaType   MediaType
+  storageKey  String
+  posterKey   String?
+  altText     String?
+  sortOrder   Int       @default(0)
+  licenseNote String?
+
+  listing Listing @relation(fields: [listingId], references: [id], onDelete: Cascade)
+}
+
+model Availability {
+  id            String   @id @default(uuid())
+  listingId     String?
+  resourceId    String?
+  startAt       DateTime
+  endAt         DateTime
+  quantity      Int      @default(1)
+  status        String
+  sourceOrderId String?
+
+  listing Listing? @relation(fields: [listingId], references: [id], onDelete: Cascade)
+}
+
+model Quotation {
+  id            String          @id @default(uuid())
+  eventId       String
+  version       Int
+  status        QuotationStatus @default(DRAFT)
+  validUntil    DateTime?
+  subtotalPaise Int             @default(0)
+  taxPaise      Int             @default(0)
+  discountPaise Int             @default(0)
+  totalPaise    Int             @default(0)
+  terms         String?
+  approvedById  String?
+  approvedAt    DateTime?
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @updatedAt
+
+  event      Event           @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  approvedBy User?           @relation("QuotationApprover", fields: [approvedById], references: [id], onDelete: SetNull)
+  items      QuotationItem[]
+
+  @@unique([eventId, version])
+}
+
+model QuotationItem {
+  id                  String @id @default(uuid())
+  quotationId         String
+  listingId           String?
+  descriptionSnapshot String
+  quantity            Int
+  unitPricePaise      Int
+  taxPaise            Int    @default(0)
+  totalPaise          Int
+
+  quotation Quotation @relation(fields: [quotationId], references: [id], onDelete: Cascade)
+  listing   Listing?  @relation(fields: [listingId], references: [id], onDelete: SetNull)
+}
+
+model Order {
+  id          String      @id @default(uuid())
+  customerId  String
+  eventId     String?
+  vendorId    String?
+  source      String?
+  status      OrderStatus @default(DRAFT)
+  totalPaise  Int         @default(0)
+  confirmedAt DateTime?
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+
+  customer              Customer               @relation(fields: [customerId], references: [id], onDelete: Restrict)
+  event                 Event?                 @relation(fields: [eventId], references: [id], onDelete: SetNull)
+  vendor                Vendor?                @relation(fields: [vendorId], references: [id], onDelete: SetNull)
+  items                 OrderItem[]
+  payments              Payment[]
+  vendorPayables        VendorPayable[]
+  inventoryReservations InventoryReservation[]
+}
+
+model OrderItem {
+  id                  String    @id @default(uuid())
+  orderId             String
+  listingId           String?
+  descriptionSnapshot String
+  quantity            Int
+  unitPricePaise      Int
+  taxPaise            Int       @default(0)
+  totalPaise          Int
+  serviceDate         DateTime?
+
+  order   Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  listing Listing? @relation(fields: [listingId], references: [id], onDelete: SetNull)
+}
+
+model Payment {
+  id                String        @id @default(uuid())
+  customerId        String
+  eventId           String?
+  orderId           String?
+  provider          String
+  providerReference String?
+  amountPaise       Int
+  currency          String        @default("INR")
+  status            PaymentStatus @default(PENDING)
+  method            String?
+  idempotencyKey    String        @unique
+  createdAt         DateTime      @default(now())
+
+  customer Customer @relation(fields: [customerId], references: [id], onDelete: Restrict)
+  event    Event?   @relation(fields: [eventId], references: [id], onDelete: SetNull)
+  order    Order?    @relation(fields: [orderId], references: [id], onDelete: SetNull)
+  refunds  Refund[]
+
+  @@index([idempotencyKey])
+}
+
+model Refund {
+  id                String       @id @default(uuid())
+  paymentId         String
+  amountPaise       Int
+  reason            String
+  status            RefundStatus @default(PENDING)
+  providerReference String?
+  approvedById      String?
+  createdAt         DateTime     @default(now())
+
+  payment    Payment @relation(fields: [paymentId], references: [id], onDelete: Cascade)
+  approvedBy User?   @relation("RefundApprover", fields: [approvedById], references: [id], onDelete: SetNull)
+}
+
+model Expense {
+  id             String         @id @default(uuid())
+  eventId        String?
+  vendorId       String?
+  category       String
+  amountPaise    Int
+  taxPaise       Int            @default(0)
+  receiptKey     String?
+  approvalStatus ApprovalStatus @default(PENDING)
+  expenseDate    DateTime
+  createdAt      DateTime       @default(now())
+
+  event  Event?  @relation(fields: [eventId], references: [id], onDelete: SetNull)
+  vendor Vendor? @relation(fields: [vendorId], references: [id], onDelete: SetNull)
+}
+
+model VendorPayable {
+  id               String        @id @default(uuid())
+  vendorId         String
+  eventId          String?
+  orderId          String?
+  agreedAmountPaise Int
+  adjustmentsPaise Int           @default(0)
+  dueDate          DateTime?
+  status           PayableStatus @default(PENDING)
+
+  vendor      Vendor             @relation(fields: [vendorId], references: [id], onDelete: Cascade)
+  event       Event?             @relation(fields: [eventId], references: [id], onDelete: SetNull)
+  order       Order?             @relation(fields: [orderId], references: [id], onDelete: SetNull)
+  settlements VendorSettlement[]
+}
+
+model VendorSettlement {
+  id              String   @id @default(uuid())
+  vendorPayableId String
+  amountPaise     Int
+  paymentDate     DateTime
+  method          String
+  reference       String?
+  recordedById    String
+  createdAt       DateTime @default(now())
+
+  vendorPayable VendorPayable @relation(fields: [vendorPayableId], references: [id], onDelete: Cascade)
+  recordedBy    User          @relation("SettlementRecorder", fields: [recordedById], references: [id], onDelete: Restrict)
+}
+
+model InventoryItem {
+  id                String   @id @default(uuid())
+  itemCode          String   @unique
+  name              String
+  category          String?
+  totalQuantity     Int      @default(0)
+  usableQuantity    Int      @default(0)
+  storageLocation   String?
+  ownershipStatus   String?
+  maintenanceStatus String?
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  reservations InventoryReservation[]
+}
+
+model InventoryReservation {
+  id              String         @id @default(uuid())
+  inventoryItemId String
+  eventId         String?
+  orderId         String?
+  quantity        Int
+  startAt         DateTime
+  endAt           DateTime
+  dispatchStatus  DispatchStatus @default(RESERVED)
+
+  inventoryItem InventoryItem @relation(fields: [inventoryItemId], references: [id], onDelete: Cascade)
+  event         Event?        @relation(fields: [eventId], references: [id], onDelete: SetNull)
+  order         Order?        @relation(fields: [orderId], references: [id], onDelete: SetNull)
+}
+
+model Notification {
+  id                String             @id @default(uuid())
+  recipientUserId   String
+  channel           String
+  templateKey       String
+  payload           Json               @default("{}")
+  status            NotificationStatus @default(PENDING)
+  providerReference String?
+  retryCount        Int                @default(0)
+  idempotencyKey    String?            @unique
+  createdAt         DateTime           @default(now())
+
+  recipient User @relation(fields: [recipientUserId], references: [id], onDelete: Cascade)
+
+  @@index([idempotencyKey])
+}
+
+model AuditLog {
+  id              String   @id @default(uuid())
+  actorId         String?
+  action          String
+  entityType      String
+  entityId        String
+  beforeSnapshot  Json?
+  afterSnapshot   Json?
+  ipAddress       String?
+  createdAt       DateTime @default(now())
+
+  actor User? @relation(fields: [actorId], references: [id], onDelete: SetNull)
+}
